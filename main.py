@@ -251,11 +251,34 @@ class KawogoFreeApp(App):
             halign="left"
         ))
         from kivy.uix.button import Button
+        play_button = Button(text="PLAY VIDEO", size_hint_y=None, height="46dp",
+                             background_normal="", background_color=(.72, .12, .20, 1))
+        play_button.bind(on_release=lambda *_: self.play_item(item))
+        content.add_widget(play_button)
         save_button = Button(text="SAVE TO FAVOURITES", size_hint_y=None, height="42dp")
         save_button.bind(on_release=lambda *_: self._save_favourite(item))
         content.add_widget(save_button)
         content.add_widget(Label(text=item.get("source_url", ""), font_size="10sp"))
         Popup(title="Media details", content=content, size_hint=(.92, .72)).open()
+
+    def play_item(self, item):
+        media_url = item.get("play_url", "")
+        if not media_url:
+            Popup(title="Playback unavailable",
+                  content=Label(text="This catalogue item has no playable media file."),
+                  size_hint=(.85, .35)).open()
+            return
+        try:
+            from jnius import autoclass
+            PythonActivity = autoclass("org.kivy.android.PythonActivity")
+            Media3Player = autoclass("org.openmedia.kawogofree.Media3Player")
+            Media3Player.play(PythonActivity.mActivity, media_url)
+        except Exception as exc:
+            Popup(title="Android player unavailable",
+                  content=Label(text=("Native Media3 playback is available in the Android build. "
+                                      "This desktop/test environment cannot load the Android player.\n\n"
+                                      f"Details: {exc}")),
+                  size_hint=(.92, .55)).open()
 
     def _save_favourite(self, item):
         self.favorites.add(item)

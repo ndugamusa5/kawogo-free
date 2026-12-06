@@ -11,6 +11,7 @@ proprietary source code, credentials, branding assets, or paid-content bypasses.
 - Conservative rights metadata filter (public-domain / Creative Commons markers)
 - Source-page and licence information displayed for review
 - Local favourites storage module
+- Android-native Media3/ExoPlayer playback bridge (Android build only)
 - Buildozer Android packaging configuration
 
 ## Important rights note
@@ -33,12 +34,14 @@ filters metadata markers but cannot make a legal determination.
 5. The APK is generated under `bin/`.
 
 The first Android build downloads SDK/NDK components and can take a while.
-For a production release, configure app signing, privacy disclosures, content
-reporting, network error handling, and a tested Android-native playback module.
+The project now includes a Java Media3 playback bridge. The bridge has not yet been
+compiled against Android SDK/Gradle or tested on a device in this environment. For a
+production release, configure app signing, privacy disclosures, content reporting,
+network error handling, and device-tested playback.
 
 ## Next development milestones
 
-- Integrate Android Media3 playback through a native bridge.
+- Validate Media3 integration against the selected Buildozer/python-for-android toolchain and Android SDK/NDK.
 - Add a full details screen, categories, pagination, and robust favourites UI.
 - Add licence/attribution review workflow and a curated allow-list.
 - Add accessibility, parental controls, and content reporting.

@@ -5,11 +5,15 @@ package.domain = org.openmedia
 source.dir = .
 source.include_exts = py,kv,png,jpg,json,txt
 version = 0.1.0
-requirements = python3,kivy,requests
+requirements = python3,kivy,requests,pyjnius
 orientation = portrait
 fullscreen = 0
 
 android.permissions = INTERNET
+android.gradle_dependencies = androidx.media3:media3-exoplayer:1.5.1, androidx.media3:media3-ui:1.5.1
+android.enable_androidx = True
+android.add_compile_options = "sourceCompatibility = 1.8", "targetCompatibility = 1.8"
+android.add_src = android_src
 android.api = 35
 android.minapi = 23
 android.archs = arm64-v8a, armeabi-v7a
